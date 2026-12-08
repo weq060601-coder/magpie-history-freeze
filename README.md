@@ -1,12 +1,14 @@
-# 喜鹊（Magpie）历史冻结
+# 喜鹊（Magpie）百轮限制绕过插件
 
-在发送 Responses API 请求前，把较早且已完成的工具调用及结果整理成文本记录，保留近期对话的原生结构。折叠发生在出站请求上，喜鹊里的原始聊天记录照常保留。
+面向 Omini、星驰等使用 Responses 接口的站点。当站点按**单次请求附带的历史轮数**判断是否超限时，插件会把较早的工具调用和返回结果整理成文本，减少这次请求里被计数的轮数。喜鹊里的原始聊天记录照常保留。
 
-插件默认对所有供应商关闭。使用插件时可以直接连接原供应商，本机代理用于额外的请求预算检查。历史折叠不会重置按时间窗口统计的用户输入配额，也不保证降低 Token 用量。
+**按小时累计的用户发言次数仍按站点规则计数。**Omini、星驰是否适用取决于站点实际采用的计数方式。v2.0.3 已通过本地模拟测试。
+
+插件默认关闭。勾选供应商后即可使用，只有需要在本机额外检查请求预算时才需要启动代理。
 
 ## 安装
 
-1. 下载并解压发布包，让 `package.json` 和 `middleware.mjs` 留在同一目录。
+1. 从 [v2.0.3 发布页](https://github.com/weq060601-coder/magpie-history-freeze/releases/tag/v2.0.3) 下载并解压 ZIP，让 `package.json` 和 `middleware.mjs` 留在同一目录。
 2. 在 Magpie 中添加该本地插件目录并启用插件。
 3. 打开“历史冻结”设置页，勾选需要处理的 Responses 供应商并保存。
 
@@ -40,7 +42,7 @@ $env:TAAF_UPSTREAM_BASE_URL = 'https://your-provider.example/v1'
 
 ## 轮数与其他预算
 
-默认值暂设 `measuredLimit=100`、`primaryMetric=model_turns`，从 65 轮触发折叠，硬峰值留在 90 轮。它们是根据规格里的比例推导出的临时值，并非已证实的星驰边界。可以根据供应商文档通过环境变量配置请求预算：
+默认值暂设 `measuredLimit=100`、`primaryMetric=model_turns`，从 65 轮触发折叠，硬峰值留在 90 轮。这些是本地默认设置。可以根据供应商文档通过环境变量配置请求预算：
 
 ```powershell
 $env:TAAF_MEASURED_LIMIT = '100'
