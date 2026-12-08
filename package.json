@@ -1,0 +1,25 @@
+{
+  "name": "magpie-history-freeze",
+  "version": "2.0.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs tests/boundaries.test.mjs tests/index-ownership.test.mjs tests/proxy.test.mjs tests/middleware.test.mjs"
+  },
+  "description": "TAAF history folding for Magpie Responses requests with an optional local outbound proxy",
+  "magpie": {
+    "middleware": "./middleware.mjs",
+    "page": {
+      "title": "History Freeze",
+      "file": "page/index.html",
+      "titles": {
+        "zh": "历史冻结",
+        "zh-TW": "歷史凍結"
+      }
+    },
+    "permissions": ["providers:list"],
+    "options": {
+      "providers": []
+    }
+  }
+}
